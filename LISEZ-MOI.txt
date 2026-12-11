@@ -1,0 +1,11 @@
+MISE A JOUR GITHUB — SECRET SANTA DES TUCHES
+
+Supabase a déjà été réinitialisé et configuré avec le nouveau script complet.
+Dans le dépôt GitHub existant, remplace uniquement ces trois fichiers à la racine :
+- index.html
+- style.css
+- app.js
+
+Ne réexécute pas de script SQL pour cette étape.
+Ne supprime pas le dépôt GitHub et ne change pas le nom du dépôt.
+Les identifiants Supabase du projet officiel sont déjà configurés dans app.js.

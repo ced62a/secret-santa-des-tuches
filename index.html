@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10251f" />
+  <meta name="description" content="Le Secret Santa des Tuches : un tirage de Noël privé avec un nombre de participants personnalisable." />
+  <title>Secret Santa des Tuches</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="snow snow-one">✦</div><div class="snow snow-two">✧</div><div class="snow snow-three">✦</div>
+  <main class="shell">
+    <header class="hero">
+      <div class="eyebrow"><span></span> ÉDITION SPÉCIALE • NOËL</div>
+      <div class="hero-icon" aria-hidden="true">🎁</div>
+      <h1>Secret Santa<br><em>des Tuches</em></h1>
+      <p class="subtitle">La magie de Noël… et le mystère des cadeaux.</p>
+      <div class="garland">✦　❄　✦　❄　✦</div>
+    </header>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <p class="overline">VOTRE GROUPE</p>
+          <h2>Les préparatifs</h2>
+        </div>
+        <div class="counter" id="counter">0 <span>/ 8</span></div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+      <p class="progress-caption" id="progress-caption">Il manque encore 8 lutins pour lancer le tirage.</p>
+      <div class="participants" id="participants">
+        <div class="empty-state">Les prénoms apparaîtront ici au fur et à mesure des inscriptions.</div>
+      </div>
+    </section>
+
+    <section class="panel action-panel" id="register-panel">
+      <div class="section-icon">🧑‍🎄</div>
+      <p class="overline">ÉTAPE 1</p>
+      <h2>Inscris-toi au tirage</h2>
+      <p class="helper">Avant la première inscription, définis le nombre total de participants. Ce réglage sera ensuite verrouillé.</p>
+      <div id="capacity-settings" class="capacity-settings">
+        <label for="capacity-input">Nombre de participants</label>
+        <div class="capacity-row">
+          <input id="capacity-input" type="number" min="2" max="100" step="1" value="8" />
+          <button class="secondary" type="button" id="capacity-button">Valider</button>
+        </div>
+        <p class="form-message" id="capacity-message" role="status"></p>
+      </div>
+      <p class="helper">Choisis ton prénom et un code secret à 4 chiffres. Garde bien ce code : il te permettra de découvrir ton destinataire.</p>
+      <form id="register-form">
+        <label for="register-name">Ton prénom</label>
+        <input id="register-name" name="name" type="text" maxlength="30" autocomplete="given-name" placeholder="Ex. : Camille" required />
+        <label for="register-pin">Ton code secret à 4 chiffres</label>
+        <input id="register-pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="new-password" placeholder="••••" required />
+        <button class="primary" type="submit" id="register-button">Je participe <span>→</span></button>
+        <p class="form-message" id="register-message" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel action-panel hidden" id="reveal-panel">
+      <div class="section-icon">✨</div>
+      <p class="overline">ÉTAPE 2</p>
+      <h2>Découvre ton Secret Santa</h2>
+      <p class="helper">Le tirage est terminé ! Entre exactement le prénom utilisé lors de ton inscription et ton code secret.</p>
+      <form id="reveal-form">
+        <label for="reveal-name">Ton prénom</label>
+        <input id="reveal-name" name="name" type="text" maxlength="30" autocomplete="given-name" placeholder="Ton prénom" required />
+        <label for="reveal-pin">Ton code secret</label>
+        <input id="reveal-pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="••••" required />
+        <button class="primary" type="submit" id="reveal-button">Révéler mon destinataire <span>→</span></button>
+        <p class="form-message" id="reveal-message" role="status"></p>
+      </form>
+      <div class="result hidden" id="result" aria-live="polite">
+        <div class="result-sparkle">✧</div>
+        <p>Cette année, tu offres un cadeau à…</p>
+        <div class="recipient" id="recipient-name"></div>
+        <div class="result-note">Chut… garde le secret ! 🤫</div>
+      </div>
+    </section>
+
+    <section class="closed-card hidden" id="closed-card">
+      <div>🎄</div>
+      <h2>Le groupe est complet !</h2>
+      <p>Tous les participants sont inscrits et le tirage a été effectué. À vous de jouer !</p>
+    </section>
+
+    <footer>
+      <p>Fait avec un peu de magie et beaucoup de mystère <span>♥</span></p>
+      <small>Secret Santa des Tuches</small>
+    </footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
